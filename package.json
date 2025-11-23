@@ -18,6 +18,8 @@
     "dependencies": {
         "@primevue/forms": "^4.4.1",
         "@primevue/themes": "^4.4.1",
+        "@vuelidate/core": "^2.0.3",
+        "@vuelidate/validators": "^2.0.4",
         "primeicons": "^7.0.0",
         "primevue": "^4.4.1",
         "vue": "^3.5.24",

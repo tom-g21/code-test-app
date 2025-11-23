@@ -1,8 +1,13 @@
 <template>
     <div>
-        <nav class="p-4 bg-gray-100">
-            <router-link to="/" class="mr-4">Home</router-link>
-            <router-link to="/about">About</router-link>
+        <nav class="p-4 bg-gray-100 px-20">
+            <div class="flex justify-between items-center">
+                <div>
+                    <router-link to="/" class="mr-4">Home</router-link>
+                    <router-link to="/about">About</router-link>
+                </div>
+                <logout/>
+            </div>
         </nav>
 
 
@@ -16,6 +21,7 @@
 
 <script setup>
 // Your app-level logic
+import Logout from "./components/logout.vue";
 </script>
 
 

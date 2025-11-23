@@ -6,7 +6,7 @@
         </nav>
 
 
-        <div class="container">
+        <div class="2xl:container mx-auto p-4">
             <router-view />
         </div>
 

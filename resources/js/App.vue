@@ -4,10 +4,24 @@
             <router-link to="/" class="mr-4">Home</router-link>
             <router-link to="/about">About</router-link>
         </nav>
-        <router-view />
+
+
+        <div class="container">
+            <router-view />
+        </div>
+
+
     </div>
 </template>
 
 <script setup>
 // Your app-level logic
 </script>
+
+
+<style scoped>
+    .container {
+        max-width: 1480px;
+        margin: 0 auto;
+    }
+</style>

@@ -16,6 +16,7 @@
         "vite": "^7.0.7"
     },
     "dependencies": {
+        "@primevue/forms": "^4.4.1",
         "@primevue/themes": "^4.4.1",
         "primeicons": "^7.0.0",
         "primevue": "^4.4.1",

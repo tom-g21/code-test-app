@@ -1,11 +1,7 @@
 <template>
     <div>
         <nav class="p-4 bg-gray-100 px-20">
-            <div class="flex justify-between items-center">
-                <div>
-                    <router-link to="/" class="mr-4">Home</router-link>
-                    <router-link to="/about">About</router-link>
-                </div>
+            <div class="flex justify-end items-center">
                 <logout/>
             </div>
         </nav>

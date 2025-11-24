@@ -24,7 +24,14 @@ class DashboardController extends Controller
 
         if ($isTeamAd) {
             $systemWideParts = SystemWideParts::get();
-            $teamMember = Team::whereId($authUser->team_id)->with('members')->first();
+            $teamMember = Team::whereId($authUser->team_id)
+                ->with(['members' => function ($query) {
+                    $query->whereHas('roles', function ($roleQuery) {
+                        $roleQuery->where('name', 'team_member');
+                    });
+                }])
+                ->first();
+
 
             return response()->json([
                 'systemWideParts' => $systemWideParts,
@@ -32,7 +39,25 @@ class DashboardController extends Controller
             ]);
         }
 
-        $memberParts = $authUser->assignParts()->get();
+        $memberParts = $authUser->assignParts()
+            ->with([
+                'systemWidePart',
+                'systemWidePart.teamPricing' => function ($query) use ($authUser) {
+                    $query->where('team_id', $authUser->team_id);
+                }
+            ])
+            ->get()
+            ->map(function ($assignPart) {
+                return [
+                    'part_type' => $assignPart->systemWidePart->part_type,
+                    'manufacturer' => $assignPart->systemWidePart->manufacturer,
+                    'model_number' => $assignPart->systemWidePart->model_number,
+                    'list_price' => $assignPart->systemWidePart->list_price,
+                    'multiplier' => $assignPart->systemWidePart->teamPricing?->multiplier ?? null,
+                    'static_price' => $assignPart->systemWidePart->teamPricing?->static_price ?? null,
+                    'team_price' => $assignPart->systemWidePart->teamPricing?->team_price ?? null,
+                ];
+            });
 
         return response()->json(['memberParts' => $memberParts]);
 

@@ -1,30 +1,3 @@
-<template>
-    <div class="bg-surface-50 dark:bg-surface-950 px-6 py-20 md:px-20 lg:px-80">
-        <div class="bg-surface-0 dark:bg-surface-900 p-8 md:p-12 shadow-sm rounded-2xl w-full max-w-sm mx-auto flex flex-col gap-8">
-            <div class="flex flex-col items-center gap-4">
-                <div class="flex flex-col items-center gap-2 w-full">
-                    <div class="text-surface-900 dark:text-surface-0 text-2xl font-semibold leading-tight text-center w-full">Welcome Back</div>
-                </div>
-            </div>
-            <div class="flex flex-col gap-6 w-full">
-                <div class="flex flex-col gap-2 w-full">
-                    <label for="email1" class="text-surface-900 dark:text-surface-0 font-medium leading-normal">Email Address</label>
-                    <InputText v-model="form.email" id="email1" type="text" placeholder="Email address" class="w-full px-3 py-2 shadow-sm rounded-lg" />
-                </div>
-                <div class="flex flex-col gap-2 w-full">
-                    <label for="password1" class="text-surface-900 dark:text-surface-0 font-medium leading-normal">Password</label>
-
-                    <Password id="password1" v-model="form.password" placeholder="Password" :toggleMask="true" :feedback="false" input-class="w-full!" />
-                </div>
-            </div>
-            <Button @click="handleSubmit()" label="Sign In" icon="pi pi-user" class="w-full py-2 rounded-lg flex justify-center items-center gap-2">
-                <template #icon>
-                    <i class="pi pi-user text-base! leading-normal!" />
-                </template>
-            </Button>
-        </div>
-    </div>
-</template>
 <script setup>
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
@@ -99,4 +72,32 @@ const handleSubmit = async () => {
     }
 };
 </script>
+
+<template>
+    <div class="bg-surface-50 dark:bg-surface-950 px-6 py-20 md:px-20 lg:px-80">
+        <div class="bg-surface-0 dark:bg-surface-900 p-8 md:p-12 shadow-sm rounded-2xl w-full max-w-sm mx-auto flex flex-col gap-8">
+            <div class="flex flex-col items-center gap-4">
+                <div class="flex flex-col items-center gap-2 w-full">
+                    <div class="text-surface-900 dark:text-surface-0 text-2xl font-semibold leading-tight text-center w-full">Welcome Back</div>
+                </div>
+            </div>
+            <div class="flex flex-col gap-6 w-full">
+                <div class="flex flex-col gap-2 w-full">
+                    <label for="email1" class="text-surface-900 dark:text-surface-0 font-medium leading-normal">Email Address</label>
+                    <InputText v-model="form.email" id="email1" type="text" placeholder="Email address" class="w-full px-3 py-2 shadow-sm rounded-lg" />
+                </div>
+                <div class="flex flex-col gap-2 w-full">
+                    <label for="password1" class="text-surface-900 dark:text-surface-0 font-medium leading-normal">Password</label>
+
+                    <Password id="password1" v-model="form.password" placeholder="Password" :toggleMask="true" :feedback="false" input-class="w-full!" />
+                </div>
+            </div>
+            <Button @click="handleSubmit()" label="Sign In" icon="pi pi-user" class="w-full py-2 rounded-lg flex justify-center items-center gap-2">
+                <template #icon>
+                    <i class="pi pi-user text-base! leading-normal!" />
+                </template>
+            </Button>
+        </div>
+    </div>
+</template>
 
